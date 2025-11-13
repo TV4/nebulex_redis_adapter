@@ -35,7 +35,7 @@ defimpl NebulexRedisAdapter.Serializer.Serializable, for: BitString do
 
   def decode(data, _opts) do
     if not is_nil(data) do
-      :erlang.binary_to_term(data)
+      Plug.Crypto.non_executable_binary_to_term(data)
     end
   rescue
     ArgumentError -> data
